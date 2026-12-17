@@ -511,7 +511,7 @@ form button{background:#fff;color:var(--blue);border:1px solid var(--blue);paddi
 <section role="tabpanel" id="questions" aria-labelledby="tab-questions" hidden>
 <h2>Questions for you</h2>
 <p id="none" hidden>No questions right now. Your answers are saved. New questions will appear here if an employer asks something new.</p>
-<p id="intro">Never write a password, a code or your passport number here. When you finish, press "Send on WhatsApp", choose the chat, and press send.</p>
+<p id="intro">Never write a password, a code or your passport number here. When you finish, press "Copy text" or "Share on WhatsApp".</p>
 <div class="box" id="qbox"><form id="f"></form></div>
 </section>
 </main>
@@ -547,9 +547,9 @@ Q.forEach(([q,type,help,opts],i)=>{
   const l=el("label",{textContent:title});l.htmlFor=id;
   f.append(el("div",{className:"q"},l,el("small",{textContent:help}),c));
 });
-const btn=el("button",{type:"submit",textContent:"Copy my answers instead"}),msg=el("p",{id:"msg"}),out=el("textarea",{id:"out",readOnly:true});
+const btn=el("button",{type:"submit",textContent:"Copy text"}),msg=el("p",{id:"msg"}),out=el("textarea",{id:"out",readOnly:true});
 msg.setAttribute("role","status");out.setAttribute("aria-label","Your answers");
-const wa=el("a",{className:"wa",textContent:"Send on WhatsApp",target:"_blank",rel:"noopener"});
+const wa=el("a",{className:"wa",textContent:"Share on WhatsApp",target:"_blank",rel:"noopener"});
 f.append(wa,btn,msg,out);
 const get=()=>Object.fromEntries(Q.map(([q,t],i)=>[q,t==="c"?[...f.querySelectorAll(`[name=q${i}]:checked`)].map(x=>x.value):document.getElementById("q"+i).value.trim()]));
 const text=a=>"My job answers\n"+Q.map(([q],i)=>`${i+1}. ${q}: ${Array.isArray(a[q])?a[q].join("; ")||"(not answered)":a[q]||"(not answered)"}`).join("\n");

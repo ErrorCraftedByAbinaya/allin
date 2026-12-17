@@ -837,6 +837,7 @@
 
 <div class="server-note" id="serverNote" role="status"></div>
 <div class="turn-banner" id="turnBanner" role="alert"></div>
+<script>window.YOU_CHOOSE = "I don't know, you choose";</script>
 <script>loadLocal(["config.js", "match.js", "jobs-linkedin.js", "applied-linkedin.js", "jobs-company.js", "jobs-sites.js", "jobs-match.js", "mail-status.js", "jobs-noted.js", "world-jobs.js"]);</script>
 <script id="online-data">
 if (!LOCAL) {
@@ -1365,7 +1366,7 @@ window.ONLINE_QUESTIONS = [{"id":"fe1a9c11","company":"Kalandoor Building Contra
         <div class="job-title">${html(q.question)}</div>
         <div class="who">Asked by ${html(q.company || "a form")}${q.role ? " · " + html(q.role) : ""}${q.jobs && q.jobs.length > 1 ? " and " + (q.jobs.length - 1) + " more" : ""}</div>
         ${q.options && q.options.length
-          ? `<select data-ans>${["", ...q.options].map(o => `<option ${o === q.answer ? "selected" : ""} value="${html(o)}">${o ? html(o) : "Choose…"}</option>`).join("")}</select>`
+          ? `<select data-ans>${["", ...q.options.filter(o => o !== YOU_CHOOSE), YOU_CHOOSE].map(o => `<option ${o === q.answer ? "selected" : ""} value="${html(o)}">${o ? html(o) : "Choose…"}</option>`).join("")}</select>`
           : `<textarea data-ans rows="2" placeholder="Your answer">${html(q.answer || "")}</textarea>`}
       </div>`;
     // Keep answers typed but not saved yet
@@ -1791,7 +1792,7 @@ ${CONFIG.person.name}`;
   const boxes = () => [...$("askList").querySelectorAll("[data-q]")];
   const message = () => "Job questions\n\n" + boxes().map((b, i) => {
     const q = questions.find(x => x.id === b.dataset.q), a = b.querySelector("[data-ans]").value.trim();
-    return `${i + 1}. ${q.question}` + (!a && q.options && q.options.length ? `\nChoose one: ${q.options.join(" / ")}` : "") + `\nAnswer: ${a}`;
+    return `${i + 1}. ${q.question}` + (!a && q.options && q.options.length ? `\nChoose one: ${[...q.options.filter(o => o !== YOU_CHOOSE), YOU_CHOOSE].join(" / ")}` : "") + `\nAnswer: ${a}`;
   }).join("\n\n");
   const refresh = () => { box.hidden = !boxes().length; $("askWhatsapp").href = "https://wa.me/?text=" + encodeURIComponent(message()); };
   window.askShareRefresh = refresh;
